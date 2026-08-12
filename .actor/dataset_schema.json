@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "title": "HN item ID", "type": "integer" },
+      "title": { "title": "Title, or a text excerpt when the item has no title field", "type": "string" },
+      "score": { "title": "Score (null when unavailable)", "type": ["integer", "null"] },
+      "descendantsCount": { "title": "Total descendant comment count (null when unavailable)", "type": ["integer", "null"] },
+      "topComments": {
+        "title": "Bounded one-level comment sample",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "integer" },
+            "author": { "type": "string" },
+            "text": { "type": "string" },
+            "createdAt": { "type": "string" }
+          },
+          "required": ["id", "author", "text", "createdAt"]
+        }
+      },
+      "status": { "title": "ok, or unavailable when the item was dead, deleted, missing, or unfetchable", "type": "string", "enum": ["ok", "unavailable"] },
+      "sourceUrl": { "title": "HN discussion URL for this item", "type": "string", "format": "uri" },
+      "fetchedAt": { "title": "When this row was fetched (ISO 8601)", "type": "string", "format": "date-time" }
+    },
+    "required": ["id", "title", "score", "descendantsCount", "topComments", "status", "sourceUrl", "fetchedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Deep-fetched items",
+      "transformation": { "fields": ["id", "status", "title", "score", "descendantsCount", "sourceUrl"] },
+      "display": { "component": "table" }
+    }
+  }
+}

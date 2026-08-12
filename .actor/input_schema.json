@@ -1,0 +1,27 @@
+{
+  "title": "HN item deep fetch",
+  "description": "Fetch full detail plus a bounded one-level comment sample for up to 10 Hacker News item IDs, using only the official MIT-licensed Firebase Hacker News API. An item that is dead, deleted, or missing by fetch time is reported as an unavailable row instead of aborting the batch.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "itemIds": {
+      "title": "Item IDs",
+      "type": "array",
+      "description": "1-10 Hacker News item IDs, given as strings (for example the id field returned by hn-topic-search). Include a nonexistent or dead ID to see row-level unavailable handling.",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": { "type": "string" },
+      "example": ["1", "0"]
+    },
+    "maxTopComments": {
+      "title": "Max top comments per item",
+      "type": "integer",
+      "description": "How many of each item's direct child comments to fetch, one level deep only (not recursive). 0-10.",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 5
+    }
+  },
+  "required": ["itemIds"]
+}

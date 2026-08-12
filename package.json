@@ -1,0 +1,16 @@
+{
+  "name": "hn-item-deep-fetch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node main.ts",
+    "test": "node --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "apify": "^3.4.4"
+  }
+}
